@@ -25,7 +25,7 @@ Now, there are two ways you can set up the code.  The first is using Docker whic
 
 ## Using Docker
 
-These instructions explain setting up the code using Docker. Docker provides an easy way to get up and running on this project without having a development environment set up.  First, you need to download and install [Docker](https://www.docker.com/).  Once downloaded, start running the Docker application, then return to your command prompt. _Make sure you are in the project folder!_ 
+These instructions explain setting up the code using [Docker](https://www.docker.com/). [Docker](https://www.docker.com/) provides an easy way to get up and running on this project without having a development environment set up.  First, you need to download and install [Docker](https://www.docker.com/).  Once downloaded, start running the Docker application, then return to your command prompt. _Make sure you are in the project folder!_ 
 
 First, we need to set up [Laravel's](https://laravel.com/) environment variables.
 
