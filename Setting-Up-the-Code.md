@@ -33,7 +33,7 @@ First, we need to set up [Laravel's](https://laravel.com/) environment variables
 cp .env.dev .env
 ```
 
-Now you have two options to set up the code base.
+Now you have two options to set up the code base: automatic or manual.
 
 ### Automatic Docker Set Up
 
@@ -114,7 +114,7 @@ In your command prompt, verify you are in the project's root directory.  First, 
 cp .env.dev .env
 ```
 
-Edit the **.env** fileto reflect your current set up.  Now install all the [Composer](https://getcomposer.org/) libraries.
+Edit the **.env** file to reflect your current set up.  Now install all the [Composer](https://getcomposer.org/) libraries.
 
 ```
 composer install
@@ -140,5 +140,3 @@ php artisan db:seed
 ```
 
 Visit the site on your local device, and it should be up and running.
-
-Once completed, you can visit [http://localhost:8080/](http://localhost:8080/) to see your local version of the code.
