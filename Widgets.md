@@ -25,19 +25,21 @@ In this document, we will outline the code structure of each widget, and detail 
 
 ## Building a Widget
 
-Thanks to the power of [Laravel Artisan](https://laravel.com/docs/8.x/artisan), their command line tool, we can generate a widget very easily.  Simply open a command line, and change to the document root of this project.  Then run the following command (Replace WIDGETNAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase)):
+Thanks to the power of [Laravel Artisan](https://laravel.com/docs/8.x/artisan), their command line tool, we can generate a widget very easily.  Simply open a command line, and change to the document root of this project.  Then run the following command:
 
 _Docker_
 ```
-docker-compose run --rm da_artisan project:make:widget WIDGETNAME
+docker-compose run --rm da_artisan project:make:widget WIDGET_NAME
 ```
 
 _Manual Installation_
 ```
-php artisan project:make:widget WIDGETNAME
+php artisan project:make:widget WIDGET_NAME
 ```
 
-Once you run this command, a template of code is created in `app/Widgets/WIDGETNAME/` directory.  Let's look at what it generates.
+**NOTE:** Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase).
+
+Once you run this command, a template of code is created in `app/Widgets/WIDGET_NAME/` directory.  Let's look at what it generates.
 
 ### Widget File Structure
 
@@ -88,7 +90,7 @@ Here are the details about the folder structure:
 | MapsServiceProvider.php | This is the main [Laravel service provider](https://laravel.com/docs/8.x/packages#service-providers) for the widget. |
 | MapsWidget.php | The main controller for the widget. |
 
-Later in this doc, we will cover how to build many of these files, but I would like to take a moment and discuss the **MapsWidget.php**.  Inside this file you will find run method. Let's look at this method:
+Later in this doc, we will cover how to build many of these files, but I would like to take a moment and discuss the **MapsWidget.php**.  Inside this file you will find a run method. This is the method called before displaying your widget's view.  Let's look at this method:
 
 ```
 /**
@@ -114,3 +116,52 @@ The `$country` variable is an array that details the country that the visitor is
 | alpha_three_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) three letter code. |
 | numeric_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) numeric code. |
 
+### Generating Code
+
+If you try to use Artisan's default commands for generating code, the file will be created in Laravel's default directories, not in your widget directory.  To fix this, we extended the Artisan command and provided generators specifically for widgets.  Let's look at these generators.
+
+#### Generating a Command
+
+Commands allow you the ability to extend the functionality of Laravel's Artisan tool.  We mainly use it for importing data into our widgets.
+
+_Docker_
+```
+docker-compose run --rm da_artisan project:make:widget:command WIDGET_NAME COMMAND_NAME
+```
+
+_Manual Installation_
+```
+php artisan project:make:widget:command  WIDGET_NAME COMMAND_NAME
+```
+
+**NOTE:** Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase). Replace COMMAND_NAME with the name of the command in the same case.
+
+Once you run the command above, you should find a new file in the **Commands** directory of your widget.  Now write the code like any other [Laravel command](https://laravel.com/docs/8.x/artisan#command-structure).  Your signature should be `import:WIDGET_NAME:data` with WIDGET_NAME in [kebab-case](https://en.wiktionary.org/wiki/kebab_case).  Once the command is written, you need to expose it to Laravel.  Open up your widget's service provider, and uncomment the following line:
+
+```
+//$this->commands([]);
+```
+
+Then add your command to the array.  Here is an example:
+
+```
+$this->commands([Commands\ImportPopulationData::class]);
+```
+
+Now you can run your command from the terminal.  Simply do this:
+
+_Docker_
+```
+docker-compose run --rm da_artisan import:WIDGET_NAME:data
+```
+
+_Manual Installation_
+```
+php artisan import:WIDGET_NAME:data
+```
+
+**NOTE:** Replace WIDGET_NAME with the name of your widget in [kebab-case](https://en.wiktionary.org/wiki/kebab_case).
+
+
+
+ 
