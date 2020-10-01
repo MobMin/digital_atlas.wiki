@@ -29,9 +29,9 @@ Each widget loads independently using an asynchronous call to the widget's contr
 
 **Remove a Widget**
 
-1. Remove the widget code into the `app/Widgets` directory.
-2. Remove the widget to the providers array in the `config/app.php` file.
-3. Remove the widget to the details page in `resources/views/countries/show.blade.php`.
+1. Remove the widget code from the `app/Widgets` directory.
+2. Remove the widget from the providers array in the `config/app.php` file.
+3. Remove the widget from the details page in `resources/views/countries/show.blade.php`.
 
 Since all of the widget code is self contained in the `app/Widgets` directory, **you cannot use Laravel's standard generators to create skeleton code**.  We have developed custom Artisan commands to handle widget code generation.  We will now focus our attention on each of the available commands.  I just want to take a moment and thank the team that developed [arrilot/laravel-widgets](https://github.com/arrilot/laravel-widgets) that makes the widget system possible. :punch:
 
@@ -55,7 +55,7 @@ Once you run this command, a skeleton of a widget code base will be generated in
 
 ### Widget File Structure
 
-If you look at the generated code, you will see a directory similar to this.  In this example, my widget is named **Maps**.
+If you look at the generated code, you will see a directory structure similar to this.  In this example, my widget is named **Maps**.
 
 ```
 app/Widgets/Maps/
@@ -128,6 +128,8 @@ As you can see, we provide a `$country` variable that is an array detailing the 
 | alpha_three_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) three letter code. |
 | numeric_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) numeric code. |
 
+Now let's look at how to generate some other files that you will need in the development process.
+
 ### Generating a Command
 
 Commands allow you the ability to extend the functionality of [Laravel's Artisan](https://laravel.com/docs/8.x/artisan) tool.  To generate the basic skeleton for your widget command, simply run the following command:
@@ -158,7 +160,7 @@ Then add your command to the array.  Here is an example to include the ImportPop
 $this->commands([Commands\ImportPopulationData::class]);
 ```
 
-If you want to run your your new command from the terminal, simply do this:
+If you want to run your new command from the terminal, simply do this:
 
 :whale: <sub>Docker</sub>
 ```
@@ -199,41 +201,64 @@ That is all it takes.
 
 ### Generating a Migration
 
-Database migrations allow you to create tables where you can store your content.  To create a migration, simply run the following command.
+Database migrations allow you to create tables where you can store your content.  To create a migration for your widget, simply run the following command.
 
-_Docker_
+:whale: <sub>Docker</sub>
 ```
 docker-compose run --rm da_artisan project:make:widget:migration WIDGET_NAME MIGRATION_NAME
 ```
 
-_Manual Installation_
+:pencil2: <sub>Existing Environment</sub>
 ```
 php artisan project:make:widget:migration WIDGET_NAME MIGRATION_NAME
 ```
 
-**NOTE:** Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase). Replace COMMAND_NAME with the name of the command in the same case.
+:warning: _Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase)._
 
-Once you run the command above, you should find a new file in the **Migrations** directory of your widget.  You can then edit the file likeany other [Laravel migration](https://laravel.com/docs/8.x/migrations#introduction).  If you want to connect your table with the countries table, you need to create a foreign key constraints.  Simply add the following code after you define your table.
+:warning: _Replace MIGRATION_NAME with the name of the command in the same case._
+
+Once you run the command above, you should find a new file in the **Migrations** directory of your widget.  You can then edit the file like any other [Laravel migration](https://laravel.com/docs/8.x/migrations#introduction).  If you want to connect your table with the countries table, you need to create a foreign key constraints.  Simply add the following code after you define your table.
 
 ```
-Schema::table('jpdata', function (Blueprint $table) {
+Schema::table('TABLE_NAME', function (Blueprint $table) {
     $table->foreignId('country_id')->constrained()->onDelete('cascade');
 });
 ```
 
+:warning: _Replace TABLE_NAME with the name of your database table._
+
 Once you are done, simply migrate the database.
 
-_Docker_
+:whale: <sub>Docker</sub>
 ```
 docker-compose run --rm da_artisan migrate
 ```
 
-_Manual Installation_
+:pencil2: <sub>Existing Environment</sub>
 ```
 php artisan migrate
 ```
 
-#### Generating an Eloquent Model
+### Generating an Eloquent Model
 
+To generate a [Eloquent Model](https://laravel.com/docs/8.x/eloquent) for your database table, you can use the following command:
 
- 
+:whale: <sub>Docker</sub>
+```
+docker-compose run --rm da_artisan project:make:widget:model WIDGET_NAME MODEL_NAME
+```
+
+:pencil2: <sub>Existing Environment</sub>
+```
+php artisan project:make:widget:model WIDGET_NAME MODEL_NAME
+```
+
+:warning: _Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase)._
+
+:warning: _Replace MODEL_NAME with the name of the model in the same case._
+
+Once you run the command above, you should find a new file in the **Models** directory of your widget.  You should verify the table name is correct.
+
+## Final Thoughts
+
+If you ever get stuck on how to do something, just checkout the other great widgets in this project.  They may give you some great inspiration on how to accomplish your task.  Happy coding! 🤓 
