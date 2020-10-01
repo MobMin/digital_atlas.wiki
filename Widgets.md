@@ -162,6 +162,43 @@ php artisan import:WIDGET_NAME:data
 
 **NOTE:** Replace WIDGET_NAME with the name of your widget in [kebab-case](https://en.wiktionary.org/wiki/kebab_case).
 
+#### Generating a Migration
+
+Database migrations allow you to create tables where you can store your content.  To create a migration, simply run the following command.
+
+_Docker_
+```
+docker-compose run --rm da_artisan project:make:widget:migration WIDGET_NAME MIGRATION_NAME
+```
+
+_Manual Installation_
+```
+php artisan project:make:widget:migration WIDGET_NAME MIGRATION_NAME
+```
+
+**NOTE:** Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase). Replace COMMAND_NAME with the name of the command in the same case.
+
+Once you run the command above, you should find a new file in the **Migrations** directory of your widget.  You can then edit the file likeany other [Laravel migration](https://laravel.com/docs/8.x/migrations#introduction).  If you want to connect your table with the countries table, you need to create a foreign key constraints.  Simply add the following code after you define your table.
+
+```
+Schema::table('jpdata', function (Blueprint $table) {
+    $table->foreignId('country_id')->constrained()->onDelete('cascade');
+});
+```
+
+Once you are done, simply migrate the database.
+
+_Docker_
+```
+docker-compose run --rm da_artisan migrate
+```
+
+_Manual Installation_
+```
+php artisan migrate
+```
+
+#### Generating an Eloquent Model
 
 
  
