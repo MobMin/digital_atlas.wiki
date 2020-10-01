@@ -1,5 +1,13 @@
 #### Navigation
 
+- [Introduction](#introduction)
+- [Building a Widget](#building-a-widget)
+    - [Widget File Structure](#widget-file-structure)
+    - [Generating a Command](#generating-a-command)
+    - [Generating a Migration](#generating-a-migration)
+    - [Generating an Eloquent Model](#generating-an-eloquent-model)
+- [Final Thoughts](#final-thoughts)
+
 ## Introduction
 
 The [Digital World Atlas](https://digitalworldatlas.com) uses a plugin system, called widgets, to display content on a country's detail page. These widgets import data from a particular source, and then displays that data in one or more blocks of content.  Here is a screenshot of India's detail page:
@@ -35,6 +43,8 @@ Each widget loads independently using an asynchronous call to the widget's contr
 
 Since all of the widget code is self contained in the `app/Widgets` directory, **you cannot use Laravel's standard generators to create skeleton code**.  We have developed custom Artisan commands to handle widget code generation.  We will now focus our attention on each of the available commands.  I just want to take a moment and thank the team that developed [arrilot/laravel-widgets](https://github.com/arrilot/laravel-widgets) that makes the widget system possible. :punch:
 
+:point_up: [Back to the Top](#navigation)
+
 ## Building a Widget
 
 Thanks to the power of [Laravel's Artisan](https://laravel.com/docs/8.x/artisan) tool, their command line tool, we can generate a widget very easily.  Simply open a command line, and change to the document root of this project.  Then run the following command:
@@ -52,6 +62,8 @@ php artisan project:make:widget WIDGET_NAME
 :warning: _Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase)._
 
 Once you run this command, a skeleton of a widget code base will be generated in `app/Widgets/WIDGET_NAME/` directory.  Let's look at what it creates.
+
+:point_up: [Back to the Top](#navigation)
 
 ### Widget File Structure
 
@@ -130,6 +142,8 @@ As you can see, we provide a `$country` variable that is an array detailing the 
 
 Now let's look at how to generate some other files that you will need in the development process.
 
+:point_up: [Back to the Top](#navigation)
+
 ### Generating a Command
 
 Commands allow you the ability to extend the functionality of [Laravel's Artisan](https://laravel.com/docs/8.x/artisan) tool.  To generate the basic skeleton for your widget command, simply run the following command:
@@ -199,6 +213,8 @@ $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
 
 That is all it takes.
 
+:point_up: [Back to the Top](#navigation)
+
 ### Generating a Migration
 
 Database migrations allow you to create tables where you can store your content.  To create a migration for your widget, simply run the following command.
@@ -239,6 +255,8 @@ docker-compose run --rm da_artisan migrate
 php artisan migrate
 ```
 
+:point_up: [Back to the Top](#navigation)
+
 ### Generating an Eloquent Model
 
 To generate a [Eloquent Model](https://laravel.com/docs/8.x/eloquent) for your database table, you can use the following command:
@@ -259,6 +277,10 @@ php artisan project:make:widget:model WIDGET_NAME MODEL_NAME
 
 Once you run the command above, you should find a new file in the **Models** directory of your widget.  You should verify the table name is correct.
 
+:point_up: [Back to the Top](#navigation)
+
 ## Final Thoughts
 
 If you ever get stuck on how to do something, just checkout the other great widgets in this project.  They may give you some great inspiration on how to accomplish your task.  Happy coding! 🤓 
+
+:point_up: [Back to the Top](#navigation)
