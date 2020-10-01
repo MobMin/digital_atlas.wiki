@@ -1,3 +1,9 @@
+* [Home](https://github.com/MobMin/digital_atlas/wiki)
+* [Setting Up the Code](https://github.com/MobMin/digital_atlas/wiki/Setting-Up-the-Code)
+* [Widgets](https://github.com/MobMin/digital_atlas/wiki/Widgets)
+
+---
+
 * [Contributing Documentation](https://contribute.missionaldigerati.org/)
 * [Code of Conduct](https://contribute.missionaldigerati.org/code-of-conduct)
 * [Laravel Documentation](https://laravel.com/docs/8.x)
