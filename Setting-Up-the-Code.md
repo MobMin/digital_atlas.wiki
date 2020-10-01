@@ -1,3 +1,14 @@
+#### Navigation
+
+- [Introduction](#introduction)
+- [Set Up with Docker](#set-up-with-docker)
+    - [Automatic Set Up](#automatic-docker-set-up)
+    - [Manual Set Up](#manual-docker-set-up)
+    - [Handy Commands](#handy-commands)
+- [Set Up in Existing Environment](#set-up-in-existing-environment)
+
+## Introduction
+
 This document will outline setting up the code on your local machine.  Before you get started, you will need to be comfortable with using a command prompt.  If you are not familiar with it, you can check out these tutorials:
 
 - [Command Line for Beginners - Linux](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview)
@@ -23,7 +34,9 @@ git checkout BRANCH-NAME
 
 Now, there are two ways you can set up the code.  The first is using Docker which will not require PHP, MySQL and Apache running on your local device.  If you already have these libraries set up, you can skip down to [manual instructions](#user-content-manual-instructions) below.
 
-## Using Docker
+:point_up: [Back to the Top](#navigation)
+
+## Set Up with Docker
 
 These instructions explain setting up the code using [Docker](https://www.docker.com/). [Docker](https://www.docker.com/) provides an easy way to get up and running on this project without having a development environment set up.  First, you need to download and install [Docker](https://www.docker.com/).  Once downloaded, start running the Docker application, then return to your command prompt. _Make sure you are in the project folder!_ 
 
@@ -34,6 +47,8 @@ cp .env.dev .env
 ```
 
 Now you have two options to set up the code base: automatic or manual.
+
+:point_up: [Back to the Top](#navigation)
 
 ### Automatic Docker Set Up
 
@@ -51,6 +66,8 @@ chmod +x ./docker/setup.sh
 ```
 
 Once completed, you can visit [http://localhost:8080/](http://localhost:8080/) to see your local version of the code.
+
+:point_up: [Back to the Top](#navigation)
 
 ### Manual Docker Set Up
 
@@ -87,6 +104,8 @@ docker-compose run --rm da_artisan db:seed
 
 Once completed, you can visit [http://localhost:8080/](http://localhost:8080/) to see your local version of the code.
 
+:point_up: [Back to the Top](#navigation)
+
 ### Handy Commands
 
 Now that you have the project set up, you will only need to start and stop the Docker instances to work on the project.  To start the Docker instances, first start the Docker application.  Then on the command prompt, change to the root directory for the code. Simply run the following to start up the instances:
@@ -101,7 +120,9 @@ To stop the instances, simply run the following command.
 docker-compose down
 ```
 
-## Manual Instructions
+:point_up: [Back to the Top](#navigation)
+
+## Set Up in Existing Environment
 
 These instructions assume you have PHP, MySQL and Apache running on your machine. _In order to use these manual instructions, you will need to ensure they meet all of [Laravel's requirements](https://laravel.com/docs/8.x#server-requirements)._  You will also need to install the following libraries:
 
@@ -140,3 +161,5 @@ php artisan db:seed
 ```
 
 Visit the site on your local device, and it should be up and running.
+
+:point_up: [Back to the Top](#navigation)
