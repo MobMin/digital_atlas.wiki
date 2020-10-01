@@ -1,4 +1,5 @@
 * [Home](https://github.com/MobMin/digital_atlas/wiki)
+* [Code Quality](https://github.com/MobMin/digital_atlas/wiki/Code-Quality)
 * [Setting Up the Code](https://github.com/MobMin/digital_atlas/wiki/Setting-Up-the-Code)
 * [Widgets](https://github.com/MobMin/digital_atlas/wiki/Widgets)
 
