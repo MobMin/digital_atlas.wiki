@@ -88,3 +88,29 @@ Here are the details about the folder structure:
 | MapsServiceProvider.php | This is the main [Laravel service provider](https://laravel.com/docs/8.x/packages#service-providers) for the widget. |
 | MapsWidget.php | The main controller for the widget. |
 
+Later in this doc, we will cover how to build many of these files, but I would like to take a moment and discuss the **MapsWidget.php**.  Inside this file you will find run method. Let's look at this method:
+
+```
+/**
+ * Treat this method as a controller action.
+ * Return view() or other content to display.
+ */
+public function run()
+{
+    $country = func_get_arg(0);
+    return view('test::test_widget', [
+        'config'    =>  $this->config,
+    ]);
+}
+```
+
+The `$country` variable is an array that details the country that the visitor is looking at.  It contains the following keys:
+
+| Key | Description |
+|-----|-------------|
+| name | The name of the country used by [ISO](https://www.iso.org/obp/ui/#search) |
+| slug | A slug version of the name.  This is used in the URL. |
+| alpha_two_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) two letter code. |
+| alpha_three_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) three letter code. |
+| numeric_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) numeric code. |
+
