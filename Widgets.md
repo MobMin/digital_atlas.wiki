@@ -1,49 +1,61 @@
-When you visit a country on [Digital World Atlas](https://digitalworldatlas.com), you will see a page that looks similar to this screenshot:
+#### Navigation
+
+## Introduction
+
+The [Digital World Atlas](https://digitalworldatlas.com) uses a plugin system, called widgets, to display content on a country's detail page. These widgets import data from a particular source, and then displays that data in one or more blocks of content.  Here is a screenshot of India's detail page:
 
 <p align="center">
 <img width="800" src="https://contribute.missionaldigerati.org/assets/img/screenshots/digital-atlas-widgets.png">
 </p>
 
-Each block of content is a widget.  Some widgets, like the Joshua Project widget, may have multiple blocks of content. (People Groups & Religion data)  This was designed this way to make it easier to understand the content.  These widgets are loaded asynchronously using Javascript, so the webpage can load as fast as possible.  Each widget's code is isolated in the `app/Widgets/` directory of the code base.  This allows a plugin like system where you can add or remove a widget within a few steps:
+In the screenshot, you can see the following widgets have been enabled:
+
+- **Joshua Project** - Pulls content on a weekly basis from the [Joshua Project API](https://api.joshuaproject.net/), and displays the people group and religion data for the country.
+- **Maps** - Does not import any data but displays a map of the country.
+- **Population** - Imports a CSV from the [United Nations](https://www.un.org/) and displays the population for the last five years.
+- **Internet Usage** - Imports a CSV from [World Bank](https://data.worldbank.org/) and displays internet usage data. 
+- **Mobile Subscriptions** - Imports a CSV from [World Bank](https://data.worldbank.org/) and displays mobile subscription data. 
+- **Broadband Subscriptions** - Imports a CSV from [World Bank](https://data.worldbank.org/) and displays broadband subscription data.
+
+Each widget loads independently using an asynchronous call to the widget's controller enabling the page to load fast.  As for code, each widget is self contained in it's own directory in the `app/Widgets` main directory.  Since everything is self contained, you can easily add or remove widgets from the site.  Here is a brief explanation on how to do that. _Make sure to check the README.md for each widget since they may include additional steps you may need to take._
 
 **Add a Widget**
 
-1. Drop the widget code into *app/Widgets/*.
-2. Open *config/app.php*, and add the widget from the providers array.
-3. Migrate the database.
-4. Run the widget's import artisan command.
-5. Add the widget to the country page.
+1. Drop the widget code into the `app/Widgets` directory.
+2. Add the widget to the providers array in the `config/app.php` file.
+3. Add the widget to the details page in `resources/views/countries/show.blade.php`.
+4. Migrate the database.
+5. Publish the configuration file, and edit the settings to fit your site.
 
 **Remove a Widget**
 
-1. Open *config/app.php*, and remove the widget from the providers array.
-2. Delete the widget code.
+1. Remove the widget code into the `app/Widgets` directory.
+2. Remove the widget to the providers array in the `config/app.php` file.
+3. Remove the widget to the details page in `resources/views/countries/show.blade.php`.
 
-Simple as that.  __You can find out more by visiting the README.md file in each widget's code directory.__  All of this functionality is provided thanks to the work done by the [arrilot/laravel-widgets](https://github.com/arrilot/laravel-widgets) library.
-
-In this document, we will outline the code structure of each widget, and detail how you can get started developing your very own widget.
+Since all of the widget code is self contained in the `app/Widgets` directory, **you cannot use Laravel's standard generators to create skeleton code**.  We have developed custom Artisan commands to handle widget code generation.  We will now focus our attention on each of the available commands.  I just want to take a moment and thank the team that developed [arrilot/laravel-widgets](https://github.com/arrilot/laravel-widgets) that makes the widget system possible. :punch:
 
 ## Building a Widget
 
-Thanks to the power of [Laravel Artisan](https://laravel.com/docs/8.x/artisan), their command line tool, we can generate a widget very easily.  Simply open a command line, and change to the document root of this project.  Then run the following command:
+Thanks to the power of [Laravel's Artisan](https://laravel.com/docs/8.x/artisan) tool, their command line tool, we can generate a widget very easily.  Simply open a command line, and change to the document root of this project.  Then run the following command:
 
-_Docker_
+:whale: <sub>Docker</sub>
 ```
 docker-compose run --rm da_artisan project:make:widget WIDGET_NAME
 ```
 
-_Manual Installation_
+:pencil2: <sub>Existing Environment</sub>
 ```
 php artisan project:make:widget WIDGET_NAME
 ```
 
-**NOTE:** Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase).
+:warning: _Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase)._
 
-Once you run this command, a template of code is created in `app/Widgets/WIDGET_NAME/` directory.  Let's look at what it generates.
+Once you run this command, a skeleton of a widget code base will be generated in `app/Widgets/WIDGET_NAME/` directory.  Let's look at what it creates.
 
 ### Widget File Structure
 
-If you look at the code, you will see a directory similar to this.  In this example, my widget is named **Maps**.
+If you look at the generated code, you will see a directory similar to this.  In this example, my widget is named **Maps**.
 
 ```
 app/Widgets/Maps/
@@ -82,15 +94,15 @@ Here are the details about the folder structure:
 | Commands | This directory stores all of your [Laravel Artisan commands](https://laravel.com/docs/8.x/artisan#command-structure). |
 | Migrations | This directory stores all of your [Laravel database migrations](https://laravel.com/docs/8.x/migrations#introduction). |
 | Models | This directory stores all of your [Laravel Eloquent models](https://laravel.com/docs/8.x/eloquent#defining-models). |
-| Translations | This directory stores all of your [Laravel translation files](https://laravel.com/docs/8.x/localization#defining-translation-strings). |
-| Views | This directory stores all of your [Laravel view files](https://laravel.com/docs/8.x/views#creating-views). |
+| Translations | This directory stores all of your [Laravel translation files](https://laravel.com/docs/8.x/localization#defining-translation-strings).  You will find one translation file that contains the English translations for your widget. |
+| Views | This directory stores all of your [Laravel view files](https://laravel.com/docs/8.x/views#creating-views).  You will find one view in this file that represents the view of the widget. |
 | Config.php | This is the configuration file for your widget. When the developer installs the widget, they can publish this config file to the config directory, and make changes to the settings. |
 | COPYING | The GNU general public license. |
-| README.md | A description of the widget, and details on how to install and import data.  It should also include attributions for where the content is retrieved from. |
+| README.md | A description of the widget, and details on how to install, remove, and import data.  It should also include attributions for where the content is retrieved from. |
 | MapsServiceProvider.php | This is the main [Laravel service provider](https://laravel.com/docs/8.x/packages#service-providers) for the widget. |
 | MapsWidget.php | The main controller for the widget. |
 
-Later in this doc, we will cover how to build many of these files, but I would like to take a moment and discuss the **MapsWidget.php**.  Inside this file you will find a run method. This is the method called before displaying your widget's view.  Let's look at this method:
+Later in this doc, we will cover how to generate many of these files, but I would like to take a moment and discuss the **MapsWidget.php**.  Inside this file you will find a run method. This is the method called to retrieve your widget's view.  You can use this method to find data in the database, and send it to the view file.  Let's look at this method:
 
 ```
 /**
@@ -106,7 +118,7 @@ public function run()
 }
 ```
 
-The `$country` variable is an array that details the country that the visitor is looking at.  It contains the following keys:
+As you can see, we provide a `$country` variable that is an array detailing the country that the visitor is looking at.  It contains the following keys:
 
 | Key | Description |
 |-----|-------------|
@@ -116,53 +128,76 @@ The `$country` variable is an array that details the country that the visitor is
 | alpha_three_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) three letter code. |
 | numeric_code | The [ISO 3166](https://www.iso.org/obp/ui/#search) numeric code. |
 
-### Generating Code
+### Generating a Command
 
-If you try to use Artisan's default commands for generating code, the file will be created in Laravel's default directories, not in your widget directory.  To fix this, we extended the Artisan command and provided generators specifically for widgets.  Let's look at these generators.
+Commands allow you the ability to extend the functionality of [Laravel's Artisan](https://laravel.com/docs/8.x/artisan) tool.  To generate the basic skeleton for your widget command, simply run the following command:
 
-#### Generating a Command
-
-Commands allow you the ability to extend the functionality of Laravel's Artisan tool.  We mainly use it for importing data into our widgets.
-
-_Docker_
+:whale: <sub>Docker</sub>
 ```
 docker-compose run --rm da_artisan project:make:widget:command WIDGET_NAME COMMAND_NAME
 ```
 
-_Manual Installation_
+:pencil2: <sub>Existing Environment</sub>
 ```
 php artisan project:make:widget:command  WIDGET_NAME COMMAND_NAME
 ```
 
-**NOTE:** Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase). Replace COMMAND_NAME with the name of the command in the same case.
+:warning: _Replace WIDGET_NAME with the name of your widget in [snake_case](https://en.wikipedia.org/wiki/Snake_case) or [PascalCase](https://techterms.com/definition/pascalcase)._
 
-Once you run the command above, you should find a new file in the **Commands** directory of your widget.  Now write the code like any other [Laravel command](https://laravel.com/docs/8.x/artisan#command-structure).  Your signature should be `import:WIDGET_NAME:data` with WIDGET_NAME in [kebab-case](https://en.wiktionary.org/wiki/kebab_case).  Once the command is written, you need to expose it to Laravel.  Open up your widget's service provider, and uncomment the following line:
+:warning: _Replace COMMAND_NAME with the name of the command in the same case._
+
+Once completed, you should find a new file in the **Commands** directory of your widget.  Now write the code like any other [Laravel command](https://laravel.com/docs/8.x/artisan#command-structure).  Your signature should be `import:WIDGET_NAME:data` with WIDGET_NAME in [kebab-case](https://en.wiktionary.org/wiki/kebab_case).  Once the command is written, you need to expose it to Laravel.  Open up your widget's service provider, and uncomment the following line:
 
 ```
 //$this->commands([]);
 ```
 
-Then add your command to the array.  Here is an example:
+Then add your command to the array.  Here is an example to include the ImportPopulationData command:
 
 ```
 $this->commands([Commands\ImportPopulationData::class]);
 ```
 
-Now you can run your command from the terminal.  Simply do this:
+If you want to run your your new command from the terminal, simply do this:
 
-_Docker_
+:whale: <sub>Docker</sub>
 ```
 docker-compose run --rm da_artisan import:WIDGET_NAME:data
 ```
 
-_Manual Installation_
+:pencil2: <sub>Existing Environment</sub>
 ```
 php artisan import:WIDGET_NAME:data
 ```
 
-**NOTE:** Replace WIDGET_NAME with the name of your widget in [kebab-case](https://en.wiktionary.org/wiki/kebab_case).
+:warning: _Replace WIDGET_NAME with the name of your widget in [kebab-case](https://en.wiktionary.org/wiki/kebab_case)._
 
-#### Generating a Migration
+**So why do you need commands?**
+
+We mainly use commands to import data.  There are two ways you can import data:
+
+1. Drop a data file in the `data` root directory, then run your handy dandy new command to import it.
+2. Set up a cron job that fires your command to retrieve data from a particular source at a set time interval.
+
+To have your command run on a cron schedule, open up your widget's service provider, and find this snippet of code:
+
+```
+$this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
+    // Schedule your cron
+});
+```
+
+Inside that closure, you can define the frequency using [Laravel's Scheduling](https://laravel.com/docs/8.x/scheduling) syntax.  Here is an example from the Joshua Project's widget that pulls data from the API on a weekly basis:
+
+```
+$this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
+    $schedule->command('import:joshuaproject:data')->weekly();
+});
+```
+
+That is all it takes.
+
+### Generating a Migration
 
 Database migrations allow you to create tables where you can store your content.  To create a migration, simply run the following command.
 
