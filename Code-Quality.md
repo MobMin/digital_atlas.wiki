@@ -28,6 +28,6 @@ docker-compose run --rm da_artisan test
 php artisan test
 ```
 
-If you see no errors, then you are ready to commit your code.  You find out more about testing in the [Laravel Documentation](https://laravel.com/docs/8.x/database-testing).
+If you see no errors, then you are ready to commit your code.  You find out more about testing in the [Laravel Documentation](https://laravel.com/docs/8.x/testing).
 
 :warning: _Currently, widgets do not support testing due to an issue with Laravel's factories.  So widgets do not require any test code._
