@@ -25,7 +25,9 @@ In the screenshot, you can see the following widgets have been enabled:
 - **Mobile Subscriptions** - Imports a CSV from [World Bank](https://data.worldbank.org/) and displays mobile subscription data. 
 - **Broadband Subscriptions** - Imports a CSV from [World Bank](https://data.worldbank.org/) and displays broadband subscription data.
 
-Each widget loads independently using an asynchronous call to the widget's controller enabling the page to load fast.  As for code, each widget is self contained in it's own directory in the `app/Widgets` main directory.  Since everything is self contained, you can easily add or remove widgets from the site.  Here is a brief explanation on how to do that. _Make sure to check the README.md for each widget since they may include additional steps you may need to take._
+Each widget loads independently using an asynchronous call to the widget's controller enabling the page to load fast.  As for code, each widget is self contained in it's own directory in the `app/Widgets` main directory.  Since everything is self contained, you can easily add or remove widgets from the site.  Here is a brief explanation on how to do that.
+
+:warning: _Make sure to check the README.md for each widget since they may include additional steps you may need to take._
 
 **Add a Widget**
 
