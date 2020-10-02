@@ -27,3 +27,5 @@ class WidgetGeneratorTest extends TestCase
 ...
 }
 ```
+
+<sup><a href="https://github.com/laravel/framework/issues/34209">More Details</a></sup>
