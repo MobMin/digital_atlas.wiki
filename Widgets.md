@@ -6,6 +6,11 @@
     - [Generating a Command](#generating-a-command)
     - [Generating a Migration](#generating-a-migration)
     - [Generating an Eloquent Model](#generating-an-eloquent-model)
+- [Default Libraries](#default-libraries)
+    - [Bootstrap](#bootstrap)
+    - [JQuery](#jquery)
+    - [Chart.js](#chart.js)
+    - [Add Libraries](#add-libraries)
 - [Final Thoughts](#final-thoughts)
 
 ## Introduction
@@ -278,6 +283,100 @@ php artisan project:make:widget:model WIDGET_NAME MODEL_NAME
 :warning: _Replace MODEL_NAME with the name of the model in the same case._
 
 Once you run the command above, you should find a new file in the **Models** directory of your widget.  You should verify the table name is correct.
+
+:point_up: [Back to the Top](#navigation)
+
+## Default Libraries
+
+Below is a list of Javascript and CSS libraries that are already installed in the project.  You can use them to enhance your widget.
+
+:point_up: [Back to the Top](#navigation)
+
+### Bootstrap
+
+Currently, this project uses [Bootstrap 4](https://getbootstrap.com/) for the core CSS framework.  Each block of content in your widget should be wrapped in a [Bootstrap card](https://getbootstrap.com/docs/4.5/components/card/).  Here is the basic structure for a widget card:
+
+```
+<div class="card m-3">
+    <!-- If you are using the Canvas.js, include your canvas as the card image. Please use a unique id.  -->
+    <canvas id="chart-id" class="card-img-top" height="400" styles="width: 100%; height: auto;"></canvas>
+    <div class="card-body">
+        <h3 class="card-title">WIDGET TITLE</h3>
+        WIDGET CONTENT
+   </div>
+   <div class="card-footer text-muted">
+        <p class="credit">WIDGET ATTRIBUTION</a></p>
+    </div>
+</div>
+```
+
+The Bootstrap Javascript libraries are also included, if you need them. 
+
+:point_up: [Back to the Top](#navigation)
+
+### JQuery
+
+We use [JQuery 3.2](https://jquery.com/) with the Bootstrap library.  When you add Javascript code to your widget view, you should wrap it in an onReady function like this:
+
+```
+<script type="text/javascript">
+    $(function() {
+        // Your Javascript code here
+    });
+</script>
+
+```
+
+:point_up: [Back to the Top](#navigation)
+
+### Chart.js
+
+To display charts in your widget, we include the [Charts.js](https://www.chartjs.org/) library by default.  In the view of your widget, add the following code:
+
+1. Add a canvas to draw your chart on
+
+```
+<!-- Please use a unique id.  -->
+<canvas id="chart-id" class="card-img-top" height="400" styles="width: 100%; height: auto;"></canvas>
+```
+
+2. Initialization code inside of a JQuery onReady function.
+
+```
+<script type="text/javascript">
+    $(function() {
+        // Make sure #chart-id is unique.
+        var myChart = $('#chart-id');
+        new Chart(jpDataChart, { ... });
+    });
+</script>
+```
+
+:warning: Please make sure to use a unique id for your canvas.  It is good practice to append your widget name to it.
+
+:point_up: [Back to the Top](#navigation)
+
+### Add Libraries
+
+In order to add additional libraries for your widget, you will need a CDN hosted URL.  To add additional stylesheets you can open `resources/views/countries/show.blade.php`, and add your stylesheet declaration in the following section:
+
+```
+@section('extra-css')
+    <link rel="stylesheet" href="CDN_URL"/>
+@stop
+```
+
+If you want to add additional Javascript, you can add it to the following section:
+
+```
+@section('extra-js')
+    <script src="CDN_URL"></script>
+@stop
+```
+
+If the library is going to be used for multiple widgets, then add a Feature Request to the [Issue Tracker](https://github.com/MobMin/digital_atlas/issues) asking to integrate the library into the core product.  Once approved, we will move it into the current repo.
+
+:exclamation: If you add any other libraries, you will need to update the install instructions in your widget's README.md file.
 
 :point_up: [Back to the Top](#navigation)
 
