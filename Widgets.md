@@ -9,7 +9,7 @@
 - [Default Libraries](#default-libraries)
     - [Bootstrap](#bootstrap)
     - [JQuery](#jquery)
-    - [Chart.js](#chart.js)
+    - [Chart.js](#chartjs)
     - [Add Libraries](#add-libraries)
 - [Final Thoughts](#final-thoughts)
 
