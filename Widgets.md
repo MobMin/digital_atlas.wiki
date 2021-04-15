@@ -8,6 +8,7 @@
     - [Generating an Eloquent Model](#generating-an-eloquent-model)
 - [Default Libraries](#default-libraries)
     - [Bootstrap](#bootstrap)
+    - [Font Awesome Free](#font-awesome-free)
     - [JQuery](#jquery)
     - [Chart.js](#chartjs)
     - [Add Libraries](#add-libraries)
@@ -311,6 +312,16 @@ Currently, this project uses [Bootstrap 4](https://getbootstrap.com/) for the co
 ```
 
 The Bootstrap Javascript libraries are also included, if you need them. 
+
+:point_up: [Back to the Top](#navigation)
+
+### Font Awesome Free
+
+This project uses the free version of [Font Awesome](https://fontawesome.com/) to provide some pretty amazing icons.  You are free to use them in your widget.  Check out all the available icons [here](https://fontawesome.com/icons?d=gallery&p=2&m=free).  The typical markup for an icon is:
+
+```
+<i class="fas fa-glasses"></i>
+```
 
 :point_up: [Back to the Top](#navigation)
 
