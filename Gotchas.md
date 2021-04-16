@@ -4,7 +4,7 @@ On this page we list out any **gotchas** we discovered working on the code.  We 
 
 When you generate a test file using artisan, it adds the incorrect import for the TestCase which the class extends.  Here is an example of the generated code:
 
-```
+```php
 namespace Tests\Unit;
 
 use PHPUnit\Framework\TestCase;
@@ -17,7 +17,7 @@ class WidgetGeneratorTest extends TestCase
 
 This will throw errors.  Replace the **use** with the following:
 
- ```
+ ```php
 namespace Tests\Unit;
 
 use Tests\TestCase;
