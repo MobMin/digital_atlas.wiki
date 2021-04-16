@@ -6,6 +6,7 @@
     - [Generating a Command](#generating-a-command)
     - [Generating a Migration](#generating-a-migration)
     - [Generating an Eloquent Model](#generating-an-eloquent-model)
+- [Widget Filtering](#widget-filtering)
 - [Default Libraries](#default-libraries)
     - [Bootstrap](#bootstrap)
     - [Font Awesome Free](#font-awesome-free)
@@ -124,7 +125,7 @@ Here are the details about the folder structure:
 
 Later in this doc, we will cover how to generate many of these files, but I would like to take a moment and discuss the **MapsWidget.php**.  Inside this file you will find a run method. This is the method called to retrieve your widget's view.  You can use this method to find data in the database, and send it to the view file.  Let's look at this method:
 
-```
+```php
 /**
  * Treat this method as a controller action.
  * Return view() or other content to display.
@@ -172,13 +173,13 @@ php artisan project:make:widget:command  WIDGET_NAME COMMAND_NAME
 
 Once completed, you should find a new file in the **Commands** directory of your widget.  Now write the code like any other [Laravel command](https://laravel.com/docs/8.x/artisan#command-structure).  Your signature should be `import:WIDGET_NAME:data` with WIDGET_NAME in [kebab-case](https://en.wiktionary.org/wiki/kebab_case).  Once the command is written, you need to expose it to Laravel.  Open up your widget's service provider, and uncomment the following line:
 
-```
+```php
 //$this->commands([]);
 ```
 
 Then add your command to the array.  Here is an example to include the ImportPopulationData command:
 
-```
+```php
 $this->commands([Commands\ImportPopulationData::class]);
 ```
 
@@ -205,7 +206,7 @@ We mainly use commands to import data.  There are two ways you can import data:
 
 To have your command run on a cron schedule, open up your widget's service provider, and find this snippet of code:
 
-```
+```php
 $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
     // Schedule your cron
 });
@@ -213,7 +214,7 @@ $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
 
 Inside that closure, you can define the frequency using [Laravel's Scheduling](https://laravel.com/docs/8.x/scheduling) syntax.  Here is an example from the Joshua Project's widget that pulls data from the API on a weekly basis:
 
-```
+```php
 $this->callAfterResolving(Schedule::class, function (Schedule $schedule) {
     $schedule->command('import:joshuaproject:data')->weekly();
 });
@@ -243,7 +244,7 @@ php artisan project:make:widget:migration WIDGET_NAME MIGRATION_NAME
 
 Once you run the command above, you should find a new file in the **Migrations** directory of your widget.  You can then edit the file like any other [Laravel migration](https://laravel.com/docs/8.x/migrations#introduction).  If you want to connect your table with the countries table, you need to create a foreign key constraints.  Simply add the following code after you define your table.
 
-```
+```php
 Schema::table('TABLE_NAME', function (Blueprint $table) {
     $table->foreignId('country_id')->constrained()->onDelete('cascade');
 });
@@ -287,6 +288,48 @@ Once you run the command above, you should find a new file in the **Models** dir
 
 :point_up: [Back to the Top](#navigation)
 
+## Widget Filtering
+
+In version 1.6.0, we have given users the ability to show and hide widgets based on their preferences.  These settings are stored in a cookie, so that they are consistent across the site.  Your widget must enable this feature!  If you used the generator to create your widget, then it is enabled by default.  Otherwise, to enable it, open your {WIDGET_NAME}Widget.php file.  In the **container** method, you need to add to the **attributes** key of the returned array a new data attribute titled "data-widget-name".  Simply provide the name of your widget.  Here is an example of the method:
+
+```php
+public function container()
+{
+    return [
+        'element'       => 'div',
+        'attributes'    => 'class="widget widget-urban-population" data-widget-name="My Awesome Widget"',
+    ];
+}
+```
+
+We also provide two [JQuery](https://jquery.com/) [custom events](https://learn.jquery.com/events/introduction-to-custom-events/) to detect when the user chooses to hide or show your widget.  To detect when your widget will be hidden, use the following Javascript code:
+
+**filter-widget:hide**
+
+```javascript
+$(function() {
+    // Find the parent of your widget card
+    $('#CARD_ID').parent().on('filter-widget:hide', () => {
+        // Do your work here
+    });
+});
+```
+
+To detect when your widget is about to be shown, use the following Javascript code:
+
+**filter-widget:show**
+
+```javascript
+$(function() {
+    // Find the parent of your widget card
+    $('#CARD_ID').parent().on('filter-widget:show', () => {
+        // Do your work here
+    });
+});
+```
+
+:point_up: [Back to the Top](#navigation)
+
 ## Default Libraries
 
 Below is a list of Javascript and CSS libraries that are already installed in the project.  You can use them to enhance your widget.
@@ -297,7 +340,7 @@ Below is a list of Javascript and CSS libraries that are already installed in th
 
 Currently, this project uses [Bootstrap 4](https://getbootstrap.com/) for the core CSS framework.  Each block of content in your widget should be wrapped in a [Bootstrap card](https://getbootstrap.com/docs/4.5/components/card/).  Here is the basic structure for a widget card:
 
-```
+```html
 <div class="card m-3">
     <!-- If you are using the Canvas.js, include your canvas as the card image. Please use a unique id.  -->
     <canvas id="chart-id" class="card-img-top" height="400" styles="width: 100%; height: auto;"></canvas>
@@ -319,7 +362,7 @@ The Bootstrap Javascript libraries are also included, if you need them.
 
 This project uses the free version of [Font Awesome](https://fontawesome.com/) to provide some pretty amazing icons.  You are free to use them in your widget.  Check out all the available icons [here](https://fontawesome.com/icons?d=gallery&p=2&m=free).  The typical markup for an icon is:
 
-```
+```html
 <i class="fas fa-glasses"></i>
 ```
 
@@ -329,7 +372,7 @@ This project uses the free version of [Font Awesome](https://fontawesome.com/) t
 
 We use [JQuery 3.2](https://jquery.com/) with the Bootstrap library.  When you add Javascript code to your widget view, you should wrap it in an onReady function like this:
 
-```
+```javascript
 <script type="text/javascript">
     $(function() {
         // Your Javascript code here
@@ -346,14 +389,14 @@ To display charts in your widget, we include the [Charts.js](https://www.chartjs
 
 1. Add a canvas to draw your chart on
 
-```
+```html
 <!-- Please use a unique id.  -->
 <canvas id="chart-id" class="card-img-top" height="400" styles="width: 100%; height: auto;"></canvas>
 ```
 
 2. Initialization code inside of a JQuery onReady function.
 
-```
+```javascript
 <script type="text/javascript">
     $(function() {
         // Make sure #chart-id is unique.
@@ -371,7 +414,7 @@ To display charts in your widget, we include the [Charts.js](https://www.chartjs
 
 In order to add additional libraries for your widget, you will need a CDN hosted URL.  To add additional stylesheets you can open `resources/views/countries/show.blade.php`, and add your stylesheet declaration in the following section:
 
-```
+```blade
 @section('extra-css')
     <link rel="stylesheet" href="CDN_URL"/>
 @stop
@@ -379,7 +422,7 @@ In order to add additional libraries for your widget, you will need a CDN hosted
 
 If you want to add additional Javascript, you can add it to the following section:
 
-```
+```blade
 @section('extra-js')
     <script src="CDN_URL"></script>
 @stop
