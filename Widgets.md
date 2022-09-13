@@ -175,19 +175,24 @@ if ($apiKey == null) {
 }
 ```
 
-**Note:** test_widget here is your widget name in (snake_case)[https://en.wikipedia.org/wiki/Snake_case].
+**Note:** test_widget here is your widget name in [snake_case](https://en.wikipedia.org/wiki/Snake_case).
 
 Once you add the widget, as [explained above](#introduction), you can generate the configuration file by simply running the following command:
 
+:whale: <sub>Docker</sub>
 ```
 docker-compose run --rm da_artisan vendor:publish
 ```
 
-Then select the widget that you want to publish configurations for.
+:pencil2: <sub>Existing Environment</sub>
+```
+php artisan vendor:publish
+```
+:warning: _You must add your widget to the providers array in the `config/app.php` file for it to show up on the list._
 
-:warning: You must add your widget to the providers array in the `config/app.php` file for it to show up on the list.
+Then select the widget that you want to publish configurations for.  Now you will have a configuration file in `/config/widgets/test_widget.php`.  Open it, and set your configurations.
 
-Now you will have a configuration file in `/config/widgets/test_widget.php`.  Open it, and set your configurations.
+:point_up: [Back to the Top](#navigation)
 
 ### Generating a Command
 
