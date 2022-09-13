@@ -3,6 +3,7 @@
 - [Introduction](#introduction)
 - [Building a Widget](#building-a-widget)
     - [Widget File Structure](#widget-file-structure)
+    - [Widget Configuration](#widget-configuration)
     - [Generating a Command](#generating-a-command)
     - [Generating a Migration](#generating-a-migration)
     - [Generating an Eloquent Model](#generating-an-eloquent-model)
@@ -152,6 +153,41 @@ As you can see, we provide a `$country` variable that is an array detailing the 
 Now let's look at how to generate some other files that you will need in the development process.
 
 :point_up: [Back to the Top](#navigation)
+
+### Widget Configuration
+
+If you need configuration settings for your widget, ie. API keys, passwords, color options etc., you can add them to the `Config.php` file of your widget.  Here is how to accomplish that.  First open the `Config.php` and add your settings.  Here is an example to get an API key:
+
+```
+return [
+    'website'   =>  [
+        'api_key'   =>  'vNpnHm3vmnrRTH8v'
+    ]
+];
+```
+
+Now in you code, you can retrieve that configuration or set a default using the following code:
+
+```
+$apiKey = config('widgets.test_widget.website.api_key');
+if ($apiKey == null) {
+    $apiKey = '';
+}
+```
+
+**Note:** test_widget here is your widget name in (snake_case)[https://en.wikipedia.org/wiki/Snake_case].
+
+Once you add the widget, as [explained above](#introduction), you can generate the configuration file by simply running the following command:
+
+```
+docker-compose run --rm da_artisan vendor:publish
+```
+
+Then select the widget that you want to publish configurations for.
+
+:warning: You must add your widget to the providers array in the `config/app.php` file for it to show up on the list.
+
+Now you will have a configuration file in `/config/widgets/test_widget.php`.  Open it, and set your configurations.
 
 ### Generating a Command
 
