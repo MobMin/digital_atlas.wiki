@@ -2,8 +2,6 @@
 
 - [Introduction](#introduction)
 - [Set Up with Docker](#set-up-with-docker)
-    - [Automatic Set Up](#automatic-docker-set-up)
-    - [Manual Set Up](#manual-docker-set-up)
     - [Handy Commands](#handy-commands)
 - [Set Up in Existing Environment](#set-up-in-existing-environment)
 
@@ -32,13 +30,13 @@ Then checkout the branch you want to set up.  If you are not sure, read our [bra
 git checkout BRANCH-NAME
 ```
 
-Now, there are two ways you can set up the code.  The first is using Docker which will not require PHP, MySQL and Apache running on your local device.  If you already have these libraries set up, you can skip down to [manual instructions](#user-content-manual-instructions) below.
+Now, there are two ways you can set up the code.  The first is using Docker containers which will not require PHP, MySQL and Apache/Nginx running on your local machine.  If you already have these libraries set up locally, you can skip down to [manual instructions](#user-content-manual-instructions) below.
 
 :point_up: [Back to the Top](#navigation)
 
 ## Set Up with Docker
 
-These instructions explain setting up the code using [Docker](https://www.docker.com/). [Docker](https://www.docker.com/) provides an easy way to get up and running on this project without having a development environment set up.  First, you need to download and install [Docker](https://www.docker.com/).  Once downloaded, start running the Docker application, then return to your command prompt. _Make sure you are in the project folder!_ 
+These instructions explain setting up the code using [Docker](https://www.docker.com/). [Docker](https://www.docker.com/) provides an easy way to get up and running on this project without having a development environment set up.  We use [Laravel Sail](https://laravel.com/docs/12.x/sail) to simplify this process. First, you need to download and install [Docker](https://www.docker.com/).  Once downloaded, start running the Docker application, then return to your command prompt. _Make sure you are in the project folder!_ 
 
 First, we need to set up [Laravel's](https://laravel.com/) environment variables.
 
@@ -46,63 +44,41 @@ First, we need to set up [Laravel's](https://laravel.com/) environment variables
 cp .env.dev .env
 ```
 
-Now you have two options to set up the code base: automatic or manual.
+All of the settings in the file are already set to correct values. You will not need to edit the file.
 
-:point_up: [Back to the Top](#navigation)
-
-### Automatic Docker Set Up
-
-In the code repository, we provide a bash script that runs all the necessary commands to set up the code base.  Just run the following command:
+If you have PHP installed on your command line, you can use the following command to install [Laravel Sail](https://laravel.com/docs/12.x/sail):
 
 ```
-./docker/setup.sh
+composer require laravel/sail --dev
 ```
 
-If it does not run, you may need to set the permissions on the file. Then fire it again.
+If you do not have PHP, you can use a temporary Docker container for installing [Laravel Sail](https://laravel.com/docs/12.x/sail):
 
 ```
-chmod +x ./docker/setup.sh
-./docker/setup.sh
+docker run --rm \
+    -u "$(id -u):$(id -g)" \
+    -v "$(pwd):/var/www/html" \
+    -w /var/www/html \
+    laravelsail/php82-composer:latest \
+    composer require laravel/sail --dev --ignore-platform-reqs
 ```
 
-Once completed, you can visit [http://localhost:8080/](http://localhost:8080/) to see your local version of the code.
-
-:point_up: [Back to the Top](#navigation)
-
-### Manual Docker Set Up
-
-To set it up manually, you need to first start and build the Docker instances.
+No matter which way you install [Laravel Sail](https://laravel.com/docs/12.x/sail), you can now start up the Docker containers, and setup the database by running these commands:
 
 ```
-docker-compose up -d --build
+./vendor/bin/sail up -d
+./vendor/bin/sail artisan migrate
+./vendor/bin/sail artisan db:seed
 ```
 
-Next you need to install all the [Composer](https://getcomposer.org/) libraries.
+Next, you need to create the javascript and SASS assets. You can use these commands:
 
 ```
-docker-compose run --rm da_composer install
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run dev
 ```
 
-Then install all the [NPM](https://www.npmjs.com/) dependencies.
-
-```
-docker-compose run --rm da_npm install
-```
-
-Now build all the javascript and SASS assets.
-
-```
-docker-compose run --rm da_npm run dev
-```
-
-Next we need to migrate and seed the database.
-
-```
-docker-compose run --rm da_artisan migrate
-docker-compose run --rm da_artisan db:seed
-```
-
-Once completed, you can visit [http://localhost:8080/](http://localhost:8080/) to see your local version of the code.
+Once completed, you can visit [http://localhost/](http://localhost/) to see your local version of the code.
 
 :point_up: [Back to the Top](#navigation)
 
@@ -147,17 +123,17 @@ Then install all the [NPM](https://www.npmjs.com/) dependencies.
 npm install
 ```
 
-Now build all the javascript and SASS assets.
-
-```
-npm run dev
-```
-
 Next we need to migrate and seed the database.
 
 ```
 php artisan migrate
 php artisan db:seed
+```
+
+Now build all the javascript and SASS assets.
+
+```
+npm run dev
 ```
 
 Visit the site on your local device, and it should be up and running.
