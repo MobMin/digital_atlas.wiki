@@ -4,7 +4,7 @@ As developers, we want to ensure our code is written clean and clear for future 
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan lint
+./vendor/bin/sail artisan lint
 ```
 
 :pencil2: <sub>Existing Environment</sub>
@@ -20,7 +20,7 @@ One of the best ways to ensure your code runs correctly all the time, is to back
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan test
+./vendor/bin/sail artisan test
 ```
 
 :pencil2: <sub>Existing Environment</sub>
