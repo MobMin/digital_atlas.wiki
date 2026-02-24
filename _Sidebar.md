@@ -7,7 +7,7 @@
 
 ---
 
-* [Contributing Documentation](https://contribute.missionaldigerati.org/)
-* [Code of Conduct](https://contribute.missionaldigerati.org/code-of-conduct)
-* [Laravel Documentation](https://laravel.com/docs/8.x)
-* [Statement of Faith](https://contribute.missionaldigerati.org/statement-of-faith)
+* [Contributing Documentation](https://missionaldigerati.org/partner/volunteering)
+* [Code of Conduct](https://missionaldigerati.org/partner/volunteering/code-of-conduct)
+* [Laravel Documentation](https://laravel.com/docs/12.x)
+* [Statement of Faith](https://missionaldigerati.org/about/statement-of-faith)
