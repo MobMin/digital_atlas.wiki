@@ -61,7 +61,7 @@ Thanks to the power of [Laravel's Artisan](https://laravel.com/docs/8.x/artisan)
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan project:make:widget WIDGET_NAME
+./vendor/bin/sail artisan project:make:widget WIDGET_NAME
 ```
 
 :pencil2: <sub>Existing Environment</sub>
@@ -181,7 +181,7 @@ Once you add the widget, as [explained above](#introduction), you can generate t
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan vendor:publish
+./vendor/bin/sail artisan vendor:publish
 ```
 
 :pencil2: <sub>Existing Environment</sub>
@@ -200,7 +200,7 @@ Commands allow you the ability to extend the functionality of [Laravel's Artisan
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan project:make:widget:command WIDGET_NAME COMMAND_NAME
+./vendor/bin/sail artisan project:make:widget:command WIDGET_NAME COMMAND_NAME
 ```
 
 :pencil2: <sub>Existing Environment</sub>
@@ -228,7 +228,7 @@ If you want to run your new command from the terminal, simply do this:
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan import:WIDGET_NAME:data
+./vendor/bin/sail artisan import:WIDGET_NAME:data
 ```
 
 :pencil2: <sub>Existing Environment</sub>
@@ -271,7 +271,7 @@ Database migrations allow you to create tables where you can store your content.
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan project:make:widget:migration WIDGET_NAME MIGRATION_NAME
+./vendor/bin/sail artisan project:make:widget:migration WIDGET_NAME MIGRATION_NAME
 ```
 
 :pencil2: <sub>Existing Environment</sub>
@@ -297,7 +297,7 @@ Once you are done, simply migrate the database.
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan migrate
+./vendor/bin/sail artisan migrate
 ```
 
 :pencil2: <sub>Existing Environment</sub>
@@ -313,7 +313,7 @@ To generate a [Eloquent Model](https://laravel.com/docs/8.x/eloquent) for your d
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run --rm da_artisan project:make:widget:model WIDGET_NAME MODEL_NAME
+./vendor/bin/sail artisan project:make:widget:model WIDGET_NAME MODEL_NAME
 ```
 
 :pencil2: <sub>Existing Environment</sub>
