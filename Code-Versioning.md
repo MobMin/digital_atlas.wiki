@@ -2,10 +2,10 @@ If you are submitting a Pull Request to fix a **critical** issue,  you will be r
 
 :whale: <sub>Docker</sub>
 ```
-docker-compose run da_npm run apv -- update minor
+./vendor/bin/sail npm run apv -- update patch|minor|major
 ```
 
 :pencil2: <sub>Existing Environment</sub>
 ```
-npm run apv -- update minor
+npm run apv -- update patch|minor|major
 ```
