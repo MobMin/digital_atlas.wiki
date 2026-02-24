@@ -2,6 +2,8 @@
 
 - [Introduction](#introduction)
 - [Set Up with Docker](#set-up-with-docker)
+    - [Install Laravel Sail](#install-laravel-sail)
+    - [Set Up the Application](#set-up-the-application)
     - [Handy Commands](#handy-commands)
 - [Set Up in Existing Environment](#set-up-in-existing-environment)
 
@@ -46,6 +48,8 @@ cp .env.dev .env
 
 All of the settings in the file are already set to correct values. You will not need to edit the file.
 
+### Install Laravel Sail
+
 If you have PHP installed on your command line, you can use the following command to install [Laravel Sail](https://laravel.com/docs/12.x/sail):
 
 ```
@@ -62,6 +66,8 @@ docker run --rm \
     laravelsail/php82-composer:latest \
     composer require laravel/sail --dev --ignore-platform-reqs
 ```
+
+### Set Up the Application
 
 No matter which way you install [Laravel Sail](https://laravel.com/docs/12.x/sail), you can now start up the Docker containers, and setup the database by running these commands:
 
