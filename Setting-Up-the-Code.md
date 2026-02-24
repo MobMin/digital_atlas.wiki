@@ -67,6 +67,8 @@ docker run --rm \
     composer require laravel/sail --dev --ignore-platform-reqs
 ```
 
+:point_up: [Back to the Top](#navigation)
+
 ### Set Up the Application
 
 No matter which way you install [Laravel Sail](https://laravel.com/docs/12.x/sail), you can now start up the Docker containers, and setup the database by running these commands:
